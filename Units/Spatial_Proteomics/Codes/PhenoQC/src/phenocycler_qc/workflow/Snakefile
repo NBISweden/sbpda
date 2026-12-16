@@ -1,0 +1,36 @@
+import subprocess, sys
+import phenocycler_qc
+from pathlib import Path
+CONFIG = str(Path(config['run_config']).resolve())
+OUT = str(Path(config['output']).resolve())
+SOURCE = str(Path(config['source']).resolve())
+PANEL = [str(Path(config['panel']).resolve())] if config.get('panel') else []
+PYTHON = sys.executable
+
+def stage(name):
+    # Argument list, not a shell string: identical on POSIX shells and Windows cmd.exe, spaces included.
+    subprocess.run([PYTHON, '-m', 'phenocycler_qc.cli', 'stage', name, '--config', CONFIG, '--output', OUT], check=True)
+
+CODE = [str(Path(phenocycler_qc.__file__).parent / n) for n in ['pipeline.py','reader.py','common.py','compat.py','screens.py']]
+rule all:
+    input: [OUT + '/' + name for name in ['metadata.json','overview.npy','masks.npz','regions.json','roi_map.png','result.json','channels.csv','native_fields.csv','pairs.json','all_channels.png','channel_montage.jpg','screening.png','candidates.jpg','correlation.png','slide_maps.png','report.html','manifest.json']]
+rule inspect:
+    input: source=SOURCE, config=CONFIG, panel=PANEL, code=CODE
+    output: OUT + '/metadata.json'
+    resources: mem_mb=1024, io=1
+    run: stage('inspect')
+rule overview:
+    input: OUT + '/metadata.json', CONFIG, CODE
+    output: OUT + '/overview.npy', OUT + '/masks.npz', OUT + '/regions.json', OUT + '/roi_map.png'
+    resources: mem_mb=4096, io=1
+    run: stage('overview')
+rule metrics:
+    input: OUT + '/overview.npy', OUT + '/masks.npz', OUT + '/regions.json', OUT + '/metadata.json', CONFIG, CODE
+    output: OUT + '/result.json', OUT + '/channels.csv', OUT + '/native_fields.csv', OUT + '/pairs.json', OUT + '/all_channels.png', OUT + '/channel_montage.jpg', OUT + '/screening.png', OUT + '/candidates.jpg', OUT + '/correlation.png', OUT + '/slide_maps.png'
+    resources: mem_mb=4096, io=1
+    run: stage('metrics')
+rule report:
+    input: OUT + '/result.json', OUT + '/channels.csv', OUT + '/native_fields.csv', OUT + '/pairs.json', OUT + '/all_channels.png', OUT + '/channel_montage.jpg', OUT + '/screening.png', OUT + '/candidates.jpg', OUT + '/correlation.png', OUT + '/slide_maps.png', OUT + '/roi_map.png', OUT + '/metadata.json', OUT + '/regions.json', CONFIG, CODE
+    output: OUT + '/report.html', OUT + '/manifest.json'
+    resources: mem_mb=2048
+    run: stage('report')

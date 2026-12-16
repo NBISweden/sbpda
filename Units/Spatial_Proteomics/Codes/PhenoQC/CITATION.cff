@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use PhenoQC, please cite it as below."
+title: "PhenoQC: image quality control for multiplex immunofluorescence slides"
+version: 0.14.1
+date-released: 2026-11-06
+license: MIT
+authors:
+  - family-names: Gong
+    given-names: Yitao
+    affiliation: "Spatial Proteomics unit, SciLifeLab"
+repository-code: "https://github.com/NBISweden/sbpda/tree/main/Units/Spatial_Proteomics/Codes/PhenoQC"
+keywords:
+  - multiplex immunofluorescence
+  - PhenoCycler
+  - COMET
+  - quality control
+  - spatial proteomics
