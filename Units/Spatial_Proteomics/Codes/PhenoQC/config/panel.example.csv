@@ -1,0 +1,4 @@
+index,marker,cycle,dye,barcode,exposure_ms
+0,DAPI,0,DAPI,None,1
+1,CD3e,1,CY5,BX080,150
+2,CD20,1,AF750,BX064,150

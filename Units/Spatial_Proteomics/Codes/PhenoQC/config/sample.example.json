@@ -1,0 +1,11 @@
+{
+  "sample": "Slide_001",
+  "input": "/absolute/path/to/slide.qptiff",
+  "panel": null,
+  "expected_channels": null,
+  "roi_count": 6,
+  "roi_size": 512,
+  "clip_fraction": 0.01,
+  "weak_signal_delta": 5,
+  "pair_correlation": 0.8
+}

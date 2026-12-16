@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+runs/
+*.egg-info/
+.DS_Store
+downstream_runs/
+_deploy/
